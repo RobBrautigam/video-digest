@@ -341,7 +341,7 @@ MUTATIONS: list[tuple[str, str, str, str, str]] = [
      "SPEECH_INSTALL = speech.INSTALL", 'SPEECH_INSTALL = "pip install video-digest[speech]"',
      f"{PIPE}::test_one_install_command_in_both_speech_messages_and_the_hint"),
     ("speech door: the install string is the README's command", "doors/speech.py",
-     "INSTALL = \"pip install 'video-digest[speech]'\"", 'INSTALL = "pip install video-digest"',
+     'INSTALL = \'pip install "video-digest[speech] @ git+https://github.com/RobBrautigam/video-digest"\'', 'INSTALL = "pip install video-digest"',
      f"{PIPE}::test_one_install_command_in_both_speech_messages_and_the_hint"),
 ]
 

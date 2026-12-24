@@ -58,11 +58,16 @@ The full list is in [CHANGELOG.md](CHANGELOG.md).
 From a clean clone, with no network after the install: check the committed example's quotes, then
 write its three pages into a copy of it.
 
+You need Python 3.10 or newer: check with `python3 --version`, because the one that comes with a Mac's developer
+tools can be older. On Ubuntu or Debian, run `sudo apt install python3-venv` once first. On Windows, run these in Git Bash (it comes
+with Git), where the two lines that make and turn on the environment are `python -m venv .venv` and
+`. .venv/Scripts/activate`.
+
 ```
 git clone https://github.com/RobBrautigam/video-digest
 cd video-digest
-python -m venv .venv
-# macOS or Linux: source .venv/bin/activate    Windows: .venv\Scripts\activate
+python3 -m venv .venv
+. .venv/bin/activate
 pip install .
 video-digest --version
 
@@ -72,7 +77,7 @@ video-digest digest examples/youtube-nasa-podium-test --check-only
 python -c "import shutil; shutil.copytree('examples/youtube-nasa-podium-test', 'digests/try-it')"
 video-digest digest digests/try-it
 # wrote digests/try-it/digest.md, digests/try-it/digest.html and digests/try-it/transcript.html
-# (on Windows these paths print with backslashes, as does the folder in a run's summary line)
+# on Windows these paths print with backslashes, as does the folder in the summary line of a run
 ```
 
 Open `digests/try-it/digest.html` in a browser. Then a real video (this one needs the network):
@@ -81,6 +86,10 @@ Open `digests/try-it/digest.html` in a browser. Then a real video (this one need
 video-digest "https://www.youtube.com/watch?v=6SDVw1PYYcw"
 video-digest digest digests/youtube-6SDVw1PYYcw --init
 ```
+
+If the first command stops with `no door returned a transcript` because YouTube refused your address
+(common from a cloud server or a VPN), run it from a home or office network, or give it a local file;
+the second command needs the first to have finished.
 
 `--init` writes `digest.json` for you to fill and `reading.md` to read from; the full method is in
 [the digest step](#the-digest-step).
@@ -91,7 +100,8 @@ video-digest digest digests/youtube-6SDVw1PYYcw --init
 pip install "video-digest[speech] @ git+https://github.com/RobBrautigam/video-digest"
 ```
 
-or from a clone: `pip install ".[speech]"`. Python 3.10 or newer.
+Run it inside a virtual environment, as in the quick start. From a clone: `pip install ".[speech]"`.
+Python 3.10 or newer.
 
 - **ffmpeg** on your PATH (decoding audio for speech to text, and scene stills). It is an external
   program, not bundled.
@@ -329,7 +339,7 @@ The plugin carries the skill only; the `video-digest` command comes from the pac
 | `YouTube refused the caption request`, `the site refused yt-dlp`, `answered 429`, `Sign in to confirm`, or "the site is limiting requests from this address" | YouTube (or another site) is refusing your address. The run moves to the next door; wait before trying again, run from a home or office network, and never loop the tool over a channel or playlist. |
 | `the site refused the download (HTTP 403)` | On YouTube, yt-dlp could not solve the site's challenge: install deno or Node.js (see [Missing tools?](#missing-tools)). |
 | `the speech door needs ... ffmpeg on PATH`, `ffmpeg is not on PATH` or `ffprobe is not on PATH` | Install ffmpeg; captions and the digest step still work without it. |
-| `install the speech door: pip install 'video-digest[speech]'` | No caption door answered and the speech extra is not installed. |
+| `install the speech door: pip install "video-digest[speech] @ git+https://github.com/RobBrautigam/video-digest"` | No caption door answered and the speech extra is not installed. |
 | `this YouTube address is not one video` or `this address is a playlist, not one video` | Pass one video's own URL. |
 | `transcript_notes.language_guessed` in `meta.json` | The player did not say which track is spoken; rerun with `--lang <code>` if the guess is wrong. |
 | `transcript_notes.thin_transcript` in `meta.json` | The best answer had almost no words for the video's length (often a music track); no door heard more. |
