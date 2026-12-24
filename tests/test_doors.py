@@ -367,11 +367,11 @@ def test_speech_door_checks_its_parts_before_downloading(make_ctx):
     with pytest.raises(DoorUnavailable, match="faster-whisper"):
         # the loader must not run either: on a machine without faster-whisper its own import error would
         # match too, and the test would pass with the parts check gone
-        speech.run(make_ctx(YT), check=lambda: ["faster-whisper (pip install 'video-digest[speech]')"],
+        speech.run(make_ctx(YT), check=lambda: [f"faster-whisper ({speech.INSTALL})"],
                    fetch_audio=lambda c: fetched.append(1), loader=lambda c: pytest.fail("loaded the model"))
     assert fetched == []
     assert speech.missing_parts(find_spec=lambda m: None, which=lambda n: None) == [
-        "faster-whisper (pip install 'video-digest[speech]')", "numpy (pip install 'video-digest[speech]')",
+        f"faster-whisper ({speech.INSTALL})", f"numpy ({speech.INSTALL})",
         "ffmpeg on PATH"]
 
 

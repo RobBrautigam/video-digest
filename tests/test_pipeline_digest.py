@@ -177,7 +177,7 @@ def test_one_install_command_in_both_speech_messages_and_the_hint(make_ctx, monk
     from video_digest import pipeline
     from video_digest.doors import speech
 
-    assert speech.INSTALL == "pip install 'video-digest[speech]'"  # the command the README's troubleshooting names
+    assert speech.INSTALL == 'pip install "video-digest[speech] @ git+https://github.com/RobBrautigam/video-digest"'  # the command the README's troubleshooting names
     assert pipeline.SPEECH_INSTALL is speech.INSTALL  # the hint reads the door's own string, not a copy
     parts = speech.missing_parts(find_spec=lambda m: None, which=lambda n: "ffmpeg")
     assert parts == [f"faster-whisper ({speech.INSTALL})", f"numpy ({speech.INSTALL})"]

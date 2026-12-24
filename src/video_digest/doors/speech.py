@@ -15,7 +15,7 @@ from video_digest.models import DoorError, DoorUnavailable, Line, Transcript
 
 NAME = "faster-whisper"
 # The one install command for this door's extra: both messages below carry it, and the run's hint reads it
-INSTALL = "pip install 'video-digest[speech]'"
+INSTALL = 'pip install "video-digest[speech] @ git+https://github.com/RobBrautigam/video-digest"'
 
 MODEL_ENV = "VIDEO_DIGEST_WHISPER_MODEL"  # a model name (base.en, small) or a local model folder
 MODEL_DIR_ENV = "VIDEO_DIGEST_MODEL_DIR"  # where models are downloaded and cached
